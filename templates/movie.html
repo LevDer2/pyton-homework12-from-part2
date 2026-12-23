@@ -1,0 +1,53 @@
+{% extends "base.html" %} {% block title %} {{ movie.title }} {% endblock %} {%
+block content %}
+
+<h1>{{ movie.title }}</h1>
+
+{% if movie.poster_path %}
+<img
+  src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}"
+  alt="{{ movie.title }}"
+  width="300"
+/>
+{% endif %}
+
+<h2>Інформація про фільм</h2>
+
+<p>
+  <strong>Оригінальна назва:</strong>
+  {{ movie.original_title }}
+</p>
+
+<p>
+  <strong>Дата виходу:</strong>
+  {{ movie.release_date }}
+</p>
+
+<p>
+  <strong>Рейтинг:</strong>
+  {{ movie.vote_average | round(1) }}/10
+</p>
+
+<p>
+  <strong>Кількість оцінок:</strong>
+  {{ movie.vote_count }}
+</p>
+
+<p>
+  <strong>Мова оригіналу:</strong>
+  {{ movie.original_language }}
+</p>
+
+<p>
+  <strong>Популярність:</strong>
+  {{ movie.popularity }}
+</p>
+
+<h2>Опис фільму</h2>
+
+<p>{{ movie.overview or "Опис відсутній" }}</p>
+<a href="{{ url_for('movies') }}"> Повернутися до списку фільмів </a>
+<br /><br />
+<a href="{{ url_for('random_movie') }}"> Випадковий фільм </a>
+
+{% endblock %}

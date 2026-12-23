@@ -1,0 +1,23 @@
+{% extends "base.html" %} {% block title %} Популярні фільми {% endblock %} {%
+block content %}
+<h1>Популярні фільми</h1>
+<a href="{{ url_for('random_movie') }}"> Випадковий фільм </a>
+<hr />
+{% for id, movie in movies.items() %}
+<h2>
+  <a href="{{ url_for('movie', id=id) }}"> {{ movie.title }} </a>
+</h2>
+{% if movie.poster_path %}
+<a href="{{ url_for('movie', id=id) }}">
+  <img
+    src="https://image.tmdb.org/t/p/w185{{ movie.poster_path }}"
+    alt="{{ movie.title }}"
+  />
+</a>
+{% endif %}
+<p>Дата виходу: {{ movie.release_date }}</p>
+<p>Рейтинг: {{ movie.vote_average | round(1) }}/10</p>
+<a href="{{ url_for('movie', id=id) }}"> Детальніше </a>
+<hr />
+
+{% endfor %} {% endblock %}

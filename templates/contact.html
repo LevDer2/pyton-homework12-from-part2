@@ -1,0 +1,23 @@
+{% extends "base.html" %} {% block title %}Contacts{% endblock %} {% block
+content %}
+
+<h1>Contact us!</h1>
+
+{% if name %}
+<p>Дякуємо, {{ name }}! Форму отримано.</p>
+{% endif %}
+
+<form action="{{ url_for('contact') }}" method="POST">
+  <label>Ваше ім'я:</label><br />
+  <input type="text" name="name" required /><br /><br />
+
+  <label>Email:</label><br />
+  <input type="email" name="email" required /><br /><br />
+
+  <label>Повідомлення:</label><br />
+  <textarea name="message" required></textarea><br /><br />
+
+  <button type="submit">Надіслати</button>
+</form>
+
+{% endblock %}
